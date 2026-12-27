@@ -1,8 +1,8 @@
-baseURL = "https://zebsiecblog.github.io"
+baseURL = "https://zebsiec.github.io/zebsiecblog.github.io/"
 title = "zebsiec"
 theme = "hugo-theme-stack"
 
-languageCode = "zh-cn"
+locale = "zh-cn"
 defaultContentLanguage = "zh-cn"
 
 [pagination]
@@ -30,9 +30,7 @@ enabled = false
 [params.widgets]
 homepage = [
     { type = "search" },
-    { type = "archives" },
-    { type = "categories" },
-    { type = "tag-cloud" }
+    { type = "archives" }
 ]
 
 page = [

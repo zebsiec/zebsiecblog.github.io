@@ -1,0 +1,25 @@
+{{- if .IsPage -}}
+<script>
+(() => {
+    const content = document.querySelector('.article-content');
+    if (!content) return;
+
+    // 禁止正文区域的右键菜单与拖拽
+    content.addEventListener('contextmenu', (event) => event.preventDefault());
+    content.addEventListener('dragstart', (event) => event.preventDefault());
+
+    // 禁止复制、剪切正文
+    content.addEventListener('copy', (event) => event.preventDefault());
+    content.addEventListener('cut', (event) => event.preventDefault());
+
+    // 禁止 Ctrl/Cmd + S（另存页面）与 Ctrl/Cmd + P（打印 / 另存为 PDF）
+    document.addEventListener('keydown', (event) => {
+        if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+        const key = event.key.toLowerCase();
+        if (key === 's' || key === 'p') {
+            event.preventDefault();
+        }
+    }, true);
+})();
+</script>
+{{- end -}}
