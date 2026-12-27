@@ -1,6 +1,6 @@
 +++
 title = "链接"
-slug = "links"
+url = "/links/"
 comments = false
 
 [[links]]
