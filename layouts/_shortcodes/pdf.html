@@ -1,0 +1,23 @@
+{{- $pdf := .Page.Resources.GetMatch "*.pdf" -}}
+{{- if not $pdf -}}
+    {{- errorf "pdf shortcode: no PDF resource found in %s" .Page.File.Filename -}}
+{{- end -}}
+{{- $pdfjs := resources.Get "js/pdfjs/pdf.min.js" | fingerprint -}}
+{{- $worker := resources.Get "js/pdfjs/pdf.worker.min.js" | fingerprint -}}
+{{- $reader := resources.Get "js/pdf-reader.js" | minify | fingerprint -}}
+<div class="pdf-reader" data-pdf-src="{{ $pdf.RelPermalink }}" data-pdf-worker="{{ $worker.RelPermalink }}" data-pdf-title="{{ .Page.Title }}">
+    <div class="pdf-reader__stage">
+        <div class="pdf-reader__status" role="status">正在载入笔记…</div>
+        <div class="pdf-reader__viewport"></div>
+    </div>
+    <div class="pdf-reader__controls" hidden>
+        <button class="pdf-reader__button pdf-reader__prev" type="button">上一页</button>
+        <span class="pdf-reader__page-indicator" aria-live="polite"></span>
+        <button class="pdf-reader__button pdf-reader__next" type="button">下一页</button>
+    </div>
+</div>
+{{- if not (.Page.Scratch.Get "pdfReaderAssets") -}}
+    {{- .Page.Scratch.Set "pdfReaderAssets" true -}}
+    <script src="{{ $pdfjs.RelPermalink }}" integrity="{{ $pdfjs.Data.Integrity }}" defer></script>
+    <script src="{{ $reader.RelPermalink }}" integrity="{{ $reader.Data.Integrity }}" defer></script>
+{{- end -}}
